@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Hind:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Shofy CSS Variables ─────────────────────────────────────────────────── */
+:root {
+  --tp-color-theme-primary:   #821F40;
+  --tp-color-theme-secondary: #EB3D3D;
+  --tp-color-theme-orange:    #EF7F1A;
+  --tp-color-theme-green:     #0BA42D;
+  --tp-color-theme-blue:      #0989FF;
+  --tp-color-dark:            #010F1C;
+  --tp-color-dark-2:          #1E2D3D;
+  --tp-color-grey:            #55585B;
+  --tp-color-grey-2:          #777B84;
+  --tp-color-grey-3:          #EBEBEB;
+  --tp-color-white:           #FFFFFF;
+  --tp-color-border:          #E0E0E0;
+  --tp-font-roboto:           'Roboto', sans-serif;
+  --tp-font-hind:             'Hind', sans-serif;
+  --tp-transition:            0.3s ease;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--tp-font-roboto);
+    color: var(--tp-color-dark);
+    background-color: #fff;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  img { max-width: 100%; height: auto; vertical-align: middle; }
+  a { text-decoration: none; transition: color var(--tp-transition); }
+  ul { list-style: none; }
+  button { cursor: pointer; border: none; background: none; }
+  input, textarea, select { outline: none; }
+  ::selection { background: var(--tp-color-theme-primary); color: #fff; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--tp-color-theme-primary); }
+}
+
+/* ── Components ──────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .tp-btn {
+    @apply inline-flex items-center justify-center gap-2
+           bg-tp-red text-white text-sm font-medium
+           px-7 py-3 rounded-sm
+           transition-all duration-300
+           hover:bg-tp-dark active:scale-95
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .tp-btn-sm {
+    @apply inline-flex items-center justify-center gap-2
+           bg-tp-red text-white text-xs font-medium
+           px-5 py-2.5 rounded-sm
+           transition-all duration-300
+           hover:bg-tp-dark active:scale-95
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .tp-btn-2 {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-white text-white text-sm font-medium
+           px-7 py-3 rounded-sm
+           transition-all duration-300
+           hover:bg-white hover:text-tp-dark;
+  }
+  .tp-btn-border {
+    @apply inline-flex items-center justify-center gap-2
+           border border-tp-red text-tp-red text-sm font-medium
+           px-7 py-3 rounded-sm
+           transition-all duration-300
+           hover:bg-tp-red hover:text-white;
+  }
+  .tp-btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border border-tp-border text-tp-grey text-sm font-medium
+           px-6 py-2.5 rounded-sm
+           transition-all duration-300
+           hover:border-tp-dark hover:text-tp-dark;
+  }
+
+  /* Section titles */
+  .tp-section-title {
+    @apply text-2xl font-bold text-tp-dark leading-tight;
+    font-family: var(--tp-font-hind);
+  }
+  .tp-section-subtitle {
+    @apply text-tp-red text-sm font-medium uppercase tracking-wider mb-2;
+  }
+
+  /* Product badge */
+  .tp-badge {
+    @apply absolute top-2.5 left-2.5 text-white text-xs font-semibold px-2 py-0.5 rounded-sm z-10;
+  }
+  .tp-badge-hot    { @apply tp-badge bg-tp-red; }
+  .tp-badge-new    { @apply tp-badge bg-tp-blue; }
+  .tp-badge-sale   { @apply tp-badge bg-tp-orange; }
+  .tp-badge-trend  { @apply tp-badge bg-tp-green; }
+
+  /* Product card */
+  .tp-product-card {
+    @apply bg-white border border-tp-border rounded-sm overflow-hidden
+           transition-shadow duration-300 hover:shadow-card-2 relative;
+  }
+  .tp-product-card-img {
+    @apply relative overflow-hidden bg-tp-grey-6 aspect-square;
+  }
+  .tp-product-card-img img {
+    @apply w-full h-full object-contain transition-transform duration-500;
+  }
+  .tp-product-card:hover .tp-product-card-img img {
+    @apply scale-105;
+  }
+  .tp-product-card-actions {
+    @apply absolute right-3 top-3 flex flex-col gap-2
+           opacity-0 translate-x-3
+           transition-all duration-300;
+  }
+  .tp-product-card:hover .tp-product-card-actions {
+    @apply opacity-100 translate-x-0;
+  }
+  .tp-product-card-action-btn {
+    @apply w-9 h-9 bg-white rounded-sm shadow-card flex items-center justify-center
+           text-tp-grey-2 hover:bg-tp-red hover:text-white
+           transition-all duration-200;
+  }
+  .tp-product-card-add {
+    @apply w-full flex items-center justify-center gap-2
+           bg-tp-dark text-white text-xs font-medium py-2.5
+           opacity-0 translate-y-full
+           transition-all duration-300;
+  }
+  .tp-product-card:hover .tp-product-card-add {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Quantity */
+  .tp-quantity {
+    @apply inline-flex items-center border border-tp-border rounded-sm overflow-hidden;
+  }
+  .tp-quantity-btn {
+    @apply w-10 h-10 flex items-center justify-center text-lg text-tp-grey
+           hover:bg-tp-red hover:text-white transition-colors duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .tp-quantity-input {
+    @apply w-12 h-10 text-center text-sm font-medium text-tp-dark border-x border-tp-border;
+  }
+
+  /* Skeleton */
+  .tp-skeleton {
+    @apply bg-gradient-to-r from-tp-grey-4 via-tp-grey-5 to-tp-grey-4
+           rounded animate-shimmer;
+    background-size: 200% 100%;
+  }
+
+  /* Breadcrumb */
+  .tp-breadcrumb {
+    @apply flex items-center gap-2 text-sm text-tp-grey-2;
+  }
+
+  /* Form inputs */
+  .tp-input {
+    @apply w-full border border-tp-border rounded-sm px-4 py-3 text-sm text-tp-dark
+           placeholder:text-tp-grey-2
+           focus:border-tp-red focus:shadow-input
+           transition-all duration-200;
+  }
+  .tp-select {
+    @apply tp-input appearance-none cursor-pointer;
+  }
+  .tp-label {
+    @apply block text-sm font-medium text-tp-dark mb-1.5;
+  }
+
+  /* Page title */
+  .tp-page-title-area {
+    @apply bg-tp-grey-6 py-10 mb-10;
+  }
+
+  /* Cart mini */
+  .tp-cart-mini {
+    @apply fixed top-0 right-0 h-full w-full max-w-sm bg-white z-[90]
+           shadow-card-2 flex flex-col
+           transition-transform duration-400;
+  }
+  .tp-cart-mini-overlay {
+    @apply fixed inset-0 bg-black/50 z-[89] transition-opacity duration-300;
+  }
+
+  /* Table */
+  .tp-table th {
+    @apply text-left pb-4 font-semibold text-tp-dark text-sm;
+    font-family: var(--tp-font-hind);
+  }
+  .tp-table td {
+    @apply py-4 border-t border-tp-border text-sm;
+  }
+
+  /* Stars */
+  .tp-stars {
+    @apply flex items-center gap-0.5 text-amber-400;
+  }
+
+  /* Countdown */
+  .tp-countdown-item {
+    @apply flex flex-col items-center justify-center
+           w-12 h-12 bg-white rounded-sm shadow-card
+           text-tp-dark font-bold text-base leading-none;
+  }
+  .tp-countdown-label {
+    @apply text-[10px] font-normal text-tp-grey-2 mt-0.5;
+  }
+}
+
+/* ── Utilities ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
